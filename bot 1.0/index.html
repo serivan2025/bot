@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d09">
+
+  <title>Altitude Moçambique</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --fundo: #0d0b09;
+      --texto: #faf7f0;
+      --secundario: #c9c1b5;
+      --ouro: #f3b551;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      color: var(--texto);
+      background:
+        radial-gradient(ellipse at 85% 24%, #302312 0, transparent 45%),
+        var(--fundo);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .pagina {
+      width: min(100%, 490px);
+      margin: 0 auto;
+      padding: 32px 18px;
+    }
+
+    .intro,
+    .acoes {
+      text-align: center;
+    }
+
+    .marca {
+      margin: 0 0 22px;
+      color: var(--ouro);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 9vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    h1 em {
+      color: var(--ouro);
+      font-style: normal;
+    }
+
+    .descricao,
+    .acoes p {
+      color: var(--secundario);
+      line-height: 1.5;
+    }
+
+    .descricao {
+      margin: 16px 0 24px;
+      font-size: 1.1rem;
+    }
+
+    /* Fotografia original dos dois telemóveis e da seta. */
+    .telemoveis {
+      position: relative;
+      isolation: isolate;
+      container-type: inline-size;
+      width: 100%;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 4.4% / 5.6%;
+      background: #14120f;
+      box-shadow: 0 14px 48px #0006;
+    }
+
+    .fotografia {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 705 / 529;
+    }
+
+    /* Números desenhados pelo navegador para ficarem nítidos. */
+    .sinal,
+    .voo,
+    .recolha {
+      position: absolute;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sinal {
+      left: 6.3%;
+      top: 25.1%;
+      width: 26.4%;
+      height: 14.3%;
+      color: #efffee;
+      background: radial-gradient(ellipse, #14251a, #101011 74%);
+      font-size: 7.1cqw;
+      line-height: 1;
+      text-shadow: 0 0 0.9cqw #44c858;
+    }
+
+    .voo {
+      left: 64.65%;
+      top: 22.55%;
+      width: 29.9%;
+      height: 20.45%;
+      overflow: hidden;
+      border-radius: 2%;
+      background:
+        radial-gradient(ellipse at 62% 43%, #48245aa8, transparent 58%),
+        repeating-conic-gradient(
+          from 0deg at 0 100%,
+          #08080a 0deg 6deg,
+          #16131b 7deg 13deg
+        );
+    }
+
+    .voo canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .aviao {
+      position: absolute;
+      width: 23%;
+      height: auto;
+      transform: translate(-49%, -75%);
+      pointer-events: none;
+    }
+
+    .multiplicador {
+      position: relative;
+      color: #fff;
+      font-size: 5.25cqw;
+      font-weight: 750;
+      line-height: 1;
+      text-shadow: 0 1px 5px #21062e;
+    }
+
+    .telemoveis.terminou .multiplicador {
+      color: #ff4767;
+    }
+
+    .telemoveis.terminou .aviao {
+      visibility: hidden;
+    }
+
+    .recolha {
+      left: 77%;
+      top: 48.4%;
+      width: 16%;
+      height: 8%;
+      border: 1px solid #ffb250;
+      border-radius: 6% / 14%;
+      background: #bb6606;
+      color: white;
+      font-size: 1.75cqw;
+      line-height: 1.12;
+    }
+
+    .telemoveis.terminou .recolha {
+      background: #299000;
+      border-color: #6fbc46;
+    }
+
+    .acoes {
+      padding: 6px 4% 0;
+    }
+
+    .botao {
+      display: block;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 13px;
+      background: linear-gradient(#ffd17c, #e5a038);
+      box-shadow: 0 8px 26px #0004;
+      color: #241707;
+      font-size: 1.09rem;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .botao:hover {
+      filter: brightness(1.06);
+    }
+
+    a:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 4px;
+    }
+
+    .voltar {
+      display: inline-block;
+      color: var(--ouro);
+      text-decoration: none;
+      padding: 8px 0;
+    }
+
+    .acesso-conteudo {
+      display: grid;
+      align-content: center;
+      gap: 28px;
+      min-height: 70vh;
+      min-height: 70svh;
+      text-align: center;
+    }
+
+    .aviso {
+      margin: 0;
+      color: var(--secundario);
+      line-height: 1.5;
+    }
+
+    @media (min-width: 860px) {
+      #inicio {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-content: center;
+        gap: 10px 54px;
+        width: min(100%, 1080px);
+        min-height: 100svh;
+        padding: 60px;
+      }
+
+      .intro,
+      .acoes {
+        text-align: left;
+      }
+
+      .intro {
+        align-self: end;
+      }
+
+      .telemoveis {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        align-self: center;
+      }
+
+      .acoes {
+        padding: 0;
+      }
+
+      .acoes .botao {
+        max-width: 320px;
+      }
+    }
+    button { font-family: inherit; cursor: pointer; }
+    button.botao { border: 0; }
+    dialog {
+      width: min(560px, calc(100% - 24px)); max-height: min(800px, 94vh);
+      max-height: min(800px, 94dvh); padding: clamp(18px, 4vw, 30px);
+      color: white; border: 1px solid #176428; border-radius: 20px;
+      background: #1b1b1b; text-align: left; overflow: hidden;
+    }
+    dialog[open] { display: flex; flex-direction: column; }
+    dialog::backdrop { background: rgb(0 0 0 / 95%); }
+    dialog h2 { font-size: clamp(1.35rem, 5vw, 1.8rem); text-align: center; margin: 4px 0 8px; }
+    dialog .trad { text-align: center; margin: 3px 0; color: #adc1d1; }
+    dialog .fr { color: #46ca63; }
+    .paises { display: grid; gap: 10px; overflow: auto; min-height: 0; margin-top: 26px; scrollbar-color: #888 transparent; }
+    .pais, .fechar, .regressar { border: 1px solid #164822; background: #101010; border-radius: 12px; color: white; }
+    .pais { display: flex; align-items: center; gap: 18px; text-decoration: none; text-align: left; padding: 15px 19px; min-height: clamp(64px, 11vh, 87px); font: inherit; font-size: clamp(1.05rem, 4vw, 1.35rem); }
+    .pais img { width: 40px; height: 32px; object-fit: contain; flex: none; }
+    .pais.continente img { width: 45px; height: 45px; }
+    .pais:hover, .pais:focus-visible { border-color: #209334; background: #202020; color: #44ef62; }
+    .fechar, .regressar { padding: 8px 12px; color: #51e86c; font: inherit; }
+    .regressar { align-self: start; margin-bottom: 18px; }
+    .fechar { position:absolute; top: 8px; right: 8px; background: transparent; border: 0; }
+    dialog .aviso { margin: 10px 0 0; }
+    dialog .aviso:empty { display:none; }
+  </style>
+</head>
+
+<body>
+  <!-- PRIMEIRO ECRÃ -->
+  <main id="inicio" class="pagina">
+    <section class="intro">
+      <p class="marca">ALTITUDE / MOÇAMBIQUE</p>
+
+      <h1>
+        O próximo voo<br>
+        está nas <em>tuas mãos.</em>
+      </h1>
+
+      <p class="descricao">
+        Um sinal, uma ronda e o teu telemóvel.
+      </p>
+    </section>
+
+    <figure
+      id="demonstracao"
+      class="telemoveis"
+      aria-label="Demonstração animada de uma ronda simulada a 13.46 vezes"
+    >
+      <img
+        class="fotografia"
+        src="telemoveis.webp"
+        width="705"
+        height="529"
+        alt="Dois telemóveis ligados por uma seta"
+      >
+
+      <span id="sinal" class="sinal" aria-hidden="true">x13.46</span>
+
+      <div class="voo" aria-hidden="true">
+        <canvas id="trajeto"></canvas>
+
+        <svg
+          id="aviao"
+          class="aviao"
+          viewBox="0 0 54 24"
+          aria-hidden="true"
+        >
+          <path
+            fill="#fa204c"
+            d="M1 15l15 1 10-4-12-8 5-2 19 7 9-4c4-2 7-1 6 2-1 2-4 4-8 6L24 22 7 20z"
+          />
+        </svg>
+
+        <strong id="multiplicador" class="multiplicador">1.00×</strong>
+      </div>
+
+      <div class="recolha" aria-hidden="true">
+        <span id="acaoVoo">Cash Out</span>
+        <span id="valorVoo">2.00 USD</span>
+      </div>
+    </figure>
+
+    <footer class="acoes">
+      <p>Demonstração com créditos virtuais.</p>
+      <a id="botaoAderir" class="botao" href="#acesso">
+        Aderir Agora &nbsp; →
+      </a>
+    </footer>
+  </main>
+
+  <!-- SEGUNDO ECRÃ -->
+  <main id="acesso" class="pagina" hidden>
+    <a class="voltar" href="#inicio">‹ Voltar</a>
+
+    <section class="acesso-conteudo">
+      <h1>AI <em>PREDICTOR</em></h1>
+
+      <button id="botaoSinais" class="botao" type="button" aria-haspopup="dialog">
+        GET AI SIGNALS
+      </button>
+      <dialog id="seletorPais" aria-labelledby="tituloPais">
+        <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+        <button id="regressar" type="button" class="regressar" hidden>‹ &nbsp; Back to continent</button>
+        <h2 id="tituloPais" tabindex="-1"></h2>
+        <p class="trad" id="subtitulo"></p>
+        <p class="trad fr" id="subtituloFr" lang="fr"></p>
+        <div id="listaPaises" class="paises"></div>
+        <p id="avisoPais" class="aviso" role="status"></p>
+      </dialog>
+    </section>
+  </main>
+
+  <script>
+    /* ============================================================
+       MEUS LINKS — EDITA APENAS ESTA PARTE NO VS CODE
+       ============================================================ */
+
+    const LINKS = {
+      // Botão "Aderir Agora".
+      // Mantém "#acesso" para abrir o segundo ecrã deste site.
+      aderirAgora: "#acesso",
+
+      // LINKS POR PAÍS: cola um endereço completo entre as aspas vazias.
+      // Para acrescentar um país, copia uma linha e altera o nome e o link.
+      continentes: [
+        { nome: "Africa", icone: "africa", paises: [
+          { nome: "Ghana", codigo: "GH", link: "" },
+          { nome: "Kenya", codigo: "KE", link: "" },
+          { nome: "Tanzania", codigo: "TZ", link: "" },
+          { nome: "Rwanda", codigo: "RW", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "Moçambique", codigo: "MZ", link: "https://go.aff.nicebetpartners.com/4t0rseo7" },
+          { nome: "Guinée", codigo: "GN", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "Angola", codigo: "AO", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+        ] },
+        { nome: "Central and South America", icone: "america-central-sul", paises: [
+          { nome: "Brasil", codigo: "BR", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "Argentina", codigo: "AR", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "Colômbia", codigo: "CO", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "Costa Rica", codigo: "CR", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+        ] },
+        { nome: "North America", icone: "america-norte", paises: [
+          { nome: "Estados Unidos", codigo: "US", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "Canadá", codigo: "CA", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "México", codigo: "MX", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+        ] },
+        { nome: "Europe", icone: "europa", paises: [
+          { nome: "Portugal", codigo: "PT", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "Espanha", codigo: "ES", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "França", codigo: "FR", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+        ] },
+        { nome: "Asia", icone: "asia", paises: [
+          { nome: "Índia", codigo: "IN", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "Filipinas", codigo: "PH", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+          { nome: "Indonésia", codigo: "ID", link: "https://bwredir.com/2ITF?p=%2Fregistration%2F" },
+        ] },
+      ]
+    };
+
+    /* ===================== FIM DOS LINKS ======================= */
+
+    const porId = id => document.getElementById(id);
+
+    const inicio = porId("inicio");
+    const acesso = porId("acesso");
+    const botaoAderir = porId("botaoAderir");
+    const botaoSinais = porId("botaoSinais");
+    const seletor = porId("seletorPais");
+    const lista = porId("listaPaises");
+    const aviso = porId("avisoPais");
+
+    botaoAderir.href = LINKS.aderirAgora.trim() || "#acesso";
+
+    function mostrarOpcoes(continente) {
+      const regional = Boolean(continente);
+      porId("regressar").hidden = !regional;
+      const titulo = porId("tituloPais");
+      titulo.textContent = regional ? "Set your operating region" : "Set your continent";
+      porId("subtitulo").textContent = regional ? "Selecione o seu país de operação" : "Selecciona tu continente";
+      porId("subtituloFr").textContent = regional ? "Choisissez votre région d’opération" : "Choisissez votre continent";
+      aviso.textContent = "";
+      lista.replaceChildren();
+      for (const item of (regional ? continente.paises : LINKS.continentes)) {
+        let destino;
+        if (regional && item.link.trim()) {
+          try {
+            const url = new URL(item.link.trim());
+            if (["https:", "http:"].includes(url.protocol)) destino = url.href;
+          } catch { /* O endereço ainda precisa de ser configurado. */ }
+        }
+        const opcao = document.createElement(destino ? "a" : "button");
+        opcao.className = regional ? "pais" : "pais continente";
+        const imagem = document.createElement("img");
+        imagem.alt = "";
+        imagem.src = "icones/" + (regional ? item.codigo : item.icone) + ".png";
+        opcao.append(imagem, document.createTextNode(item.nome));
+        if (destino) {
+          opcao.href = destino;
+        } else {
+          opcao.type = "button";
+          opcao.onclick = () => {
+            if (regional) aviso.textContent = "O acesso para " + item.nome + " ainda não está disponível.";
+            else mostrarOpcoes(item);
+          };
+        }
+        lista.append(opcao);
+      }
+      lista.scrollTop = 0;
+      titulo.focus();
+    }
+    porId("regressar").onclick = () => mostrarOpcoes();
+    botaoSinais.onclick = () => {
+      seletor.showModal();
+      mostrarOpcoes();
+    };
+
+    // O sinal e o ponto de queda usam exatamente o mesmo limite.
+    const limite = 1346;
+    const duracaoDoVoo = 10500;
+    const pausaAposQueda = 3200;
+
+    const demonstracao = porId("demonstracao");
+    const sinal = porId("sinal");
+    const multiplicador = porId("multiplicador");
+    const aviao = porId("aviao");
+    const acaoVoo = porId("acaoVoo");
+    const valorVoo = porId("valorVoo");
+    const canvas = porId("trajeto");
+    const desenho = canvas.getContext("2d");
+
+    let quadro = 0;
+
+    function formatar(centesimos) {
+      return (centesimos / 100).toFixed(2);
+    }
+
+    function desenharTrajeto(progresso) {
+      const densidade = window.devicePixelRatio || 1;
+      const largura = Math.round(canvas.clientWidth * densidade);
+      const altura = Math.round(canvas.clientHeight * densidade);
+
+      if (canvas.width !== largura || canvas.height !== altura) {
+        canvas.width = largura;
+        canvas.height = altura;
+      }
+
+      const posicaoX = 0.06 + progresso * 0.80;
+      const posicaoY = 0.91 - progresso ** 1.65 * 0.58;
+      const x = largura * posicaoX;
+      const y = altura * posicaoY;
+
+      desenho.clearRect(0, 0, largura, altura);
+      desenho.beginPath();
+      desenho.moveTo(0, altura);
+      desenho.quadraticCurveTo(x * 0.52, altura, x, y);
+      desenho.strokeStyle = "#fb1948";
+      desenho.lineWidth = Math.max(1, altura * 0.021);
+      desenho.stroke();
+
+      desenho.lineTo(x, altura);
+      desenho.closePath();
+      desenho.fillStyle = "rgba(232, 0, 54, 0.28)";
+      desenho.fill();
+
+      aviao.style.left = `${posicaoX * 100}%`;
+      aviao.style.top = `${posicaoY * 100}%`;
+    }
+
+    function iniciarDemonstracao() {
+      cancelAnimationFrame(quadro);
+
+      sinal.textContent = "x" + formatar(limite);
+      const inicioDoCiclo = performance.now();
+
+      function animar(agora) {
+        const ciclo = duracaoDoVoo + pausaAposQueda;
+        const tempo = (agora - inicioDoCiclo) % ciclo;
+        const progresso = Math.min(1, tempo / duracaoDoVoo);
+        const terminou = progresso === 1;
+
+        const valor = terminou
+          ? limite
+          : Math.floor(100 * (limite / 100) ** progresso);
+
+        multiplicador.textContent = formatar(valor) + "×";
+        demonstracao.classList.toggle("terminou", terminou);
+
+        acaoVoo.textContent = terminou ? "Bet" : "Cash Out";
+        valorVoo.textContent = terminou
+          ? "2.00 USD"
+          : formatar(valor * 2) + " USD";
+
+        desenharTrajeto(progresso);
+        quadro = requestAnimationFrame(animar);
+      }
+
+      animar(inicioDoCiclo);
+    }
+
+    function mostrarPagina() {
+      const mostrarAcesso = location.hash === "#acesso";
+
+      inicio.hidden = mostrarAcesso;
+      acesso.hidden = !mostrarAcesso;
+      if (seletor.open) seletor.close();
+
+      if (mostrarAcesso) {
+        cancelAnimationFrame(quadro);
+      } else {
+        iniciarDemonstracao();
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", mostrarPagina);
+    mostrarPagina();
+  </script>
+</body>
+</html>
